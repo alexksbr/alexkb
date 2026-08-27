@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect x="80" y="80" width="12" height="470" fill="#2abc89"/>
+  <text x="145" y="275" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="70" font-weight="700" fill="#303438">Alex Kaserbacher</text>
+  <text x="150" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" fill="#59636e">AI engineering · software engineering · coding agents</text>
+</svg>
