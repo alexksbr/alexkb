@@ -41,6 +41,26 @@ Identity, navigation, date formatting, and code-block themes live in
 SITE_URL=https://your-domain.example npm run build
 ```
 
+## Deployment (Cloudflare Pages)
+
+The site is fully static, so it deploys to Cloudflare Pages with free,
+automatic HTTPS:
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** →
+   **Connect to Git**, then pick this repository and the `main` branch.
+2. Build settings: framework preset **Astro**, build command `npm run build`,
+   output directory `dist`.
+3. Add the environment variable `SITE_URL=https://your-domain.example`
+   (used for canonical URLs, the sitemap, and RSS).
+4. After the first deploy: project → **Custom domains** → add your domain.
+   Because the zone is on Cloudflare, DNS and the TLS certificate are set up
+   automatically. Add `www.` as well if you want it.
+5. Recommended: **SSL/TLS** → **Edge Certificates** → enable
+   **Always Use HTTPS**.
+
+Every push to `main` triggers a new deploy; other branches get preview URLs.
+The build uses Node 22 (pinned in `.node-version`).
+
 ## Checks
 
 ```sh
