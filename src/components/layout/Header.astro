@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait.jpg";
 import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 import { menuLinks } from "@/site.config";
@@ -12,7 +14,10 @@ import { siteConfig } from "../../site.config";
 	<div class="flex sm:flex-col sm:items-start">
 		<a
 			aria-current={Astro.url.pathname === "/" ? "page" : false}
-			class="inline-flex items-center sm:relative sm:inline-block sm:grayscale sm:hover:filter-none"
+			class:list={[
+				"inline-flex items-center",
+				siteConfig.showLogo && "sm:relative sm:inline-block sm:grayscale sm:hover:filter-none",
+			]}
 			href="/"
 		>
 			{
@@ -40,11 +45,23 @@ import { siteConfig } from "../../site.config";
 					</svg>
 				)
 			}
+			{
+				!siteConfig.showLogo && (
+					<Image
+						alt=""
+						class="me-3 h-10 w-10 rounded-full object-cover ring-1 ring-black/10 sm:me-4 sm:h-12 sm:w-12 dark:ring-white/15"
+						height={96}
+						loading="eager"
+						src={portrait}
+						width={96}
+					/>
+				)
+			}
 			<span class="text-accent-2 text-xl font-bold sm:text-2xl">{siteConfig.title}</span>
 		</a>
 		<nav
 			aria-label="Main"
-			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
+			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-3 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
 			id="navigation-menu"
 		>
 			{
